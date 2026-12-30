@@ -1,0 +1,15 @@
+# Copy this to terraform.tfvars (git-ignored) and fill in your values.
+# Alternatively, export as TF_VAR_* env vars before running terraform apply.
+
+region      = "eu-west-1"        # must match core stack region
+name_prefix = "agentcore-gateway-workshop"
+
+# engine_version = "16.6"        # adjust if your region lacks this Aurora PG version
+
+# ⚠️  Re-deploying after state loss with the same name_prefix?
+#     The Aurora cluster (aagentcore-gateway-workshop-aurora) may still exist.
+#     Either delete it first:
+#       aws rds delete-db-cluster --db-cluster-identifier aagentcore-gateway-workshop-aurora \
+#         --skip-final-snapshot --region eu-west-1
+#     Or import it into state before applying:
+#       terraform import module.db.aws_rds_cluster.this aagentcore-gateway-workshop-aurora

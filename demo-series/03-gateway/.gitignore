@@ -1,0 +1,20 @@
+# Terraform
+**/.terraform/
+**/.build/
+*.tfstate
+*.tfstate.*
+**/terraform.tfvars
+
+# Python
+**/.venv/
+.dv/
+**/__pycache__/
+.env
+
+# Node / frontend
+**/node_modules/
+app/frontend/dist/
+
+# Claude Code MCP config (may contain a live bearer token)
+**/.mcp.json
+**/.terraform.lock.hcl

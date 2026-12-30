@@ -1,0 +1,16 @@
+# Copy this to terraform.tfvars (git-ignored) and fill in your values.
+# Alternatively, export as TF_VAR_* env vars before running terraform apply.
+
+region      = "eu-west-1"
+name_prefix = "agentcore-gateway-workshop"
+
+# Model provider — pick one:
+#   bedrock   (recommended): no API key needed; uses Amazon Nova Pro
+#   anthropic : requires anthropic_api_key below
+model_provider = "bedrock"
+
+# Required only when model_provider = "anthropic":
+# anthropic_api_key = "sk-ant-..."
+
+# Bedrock model (only when model_provider = "bedrock"):
+# bedrock_model_id = "eu.amazon.nova-pro-v1:0"   # default; change if region differs

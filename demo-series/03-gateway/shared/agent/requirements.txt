@@ -1,0 +1,9 @@
+# Strands with the Anthropic provider (Claude via the Anthropic API)
+strands-agents[anthropic]>=1.0.0
+# MCP client transport used to talk to the AgentCore Gateway
+mcp>=1.9.0,<2
+# AgentCore Runtime wrapper (provides /invocations + /ping)
+bedrock-agentcore>=0.1.0
+# Token fetch + .env loading (local dev)
+requests>=2.31.0
+python-dotenv>=1.0.0

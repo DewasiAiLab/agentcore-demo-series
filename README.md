@@ -15,7 +15,7 @@ This is the full plan. GitHub, Notion and the internal backend app are upcoming.
 |---|---|---|---|---|
 | Theory | AgentCore explained: Runtime, Memory, Gateway, Identity | Released | [Watch](https://www.youtube.com/watch?v=VzvUL28oTDc) | Talk only |
 | 1 | Build and deploy an agent on AgentCore Runtime | Released | [Watch](https://www.youtube.com/watch?v=QC7lvFFfBgU) | [`sample-agent/`](./sample-agent/) |
-| 2 | Gateway, Streamlit and PostgreSQL | Upcoming |  |  |
+| 2 | Gateway, Streamlit and PostgreSQL | Released | [Watch](https://www.youtube.com/watch?v=VhvqcpvAiJA) | [`core/`](./demo-series/03-gateway/core/), [`01-postgres-rds/`](./demo-series/03-gateway/01-postgres-rds/), [`shared/`](./demo-series/03-gateway/shared/) |
 | 2.1 | Claude Code through the Gateway | Upcoming |  |  |
 | Later | GitHub on behalf of the signed-in user (3LO) | Upcoming |  |  |
 | Later | Notion through a Lambda | Upcoming |  |  |
@@ -44,4 +44,25 @@ The video deploys with the AgentCore CLI. Put your AWS account ID in
 `sample-agent/agentcore/aws-targets.json`. The CLI's generated `cdk/` folder is not
 included, and deploying from this copy has not been tested.
 
-AWS resources cost money. Delete them when you finish.
+## Deploy episode 2
+
+```bash
+cp demo-series/03-gateway/core/terraform/terraform.tfvars.example             demo-series/03-gateway/core/terraform/terraform.tfvars
+cp demo-series/03-gateway/01-postgres-rds/terraform/terraform.tfvars.example  demo-series/03-gateway/01-postgres-rds/terraform/terraform.tfvars
+```
+
+Edit both files (region, model provider, name prefix of 26 characters or fewer), then:
+
+```bash
+(cd demo-series/03-gateway/core/terraform && terraform init && terraform apply)
+(cd demo-series/03-gateway/01-postgres-rds/terraform && terraform init && terraform apply)
+(cd demo-series/03-gateway/core/terraform && terraform apply)
+```
+
+The last step passes the Gateway URL to the agent. The Streamlit app runs on ECS Fargate
+and the database is Aurora Serverless v2 PostgreSQL.
+
+**Demo only.** The Streamlit login is served over plain HTTP and is open to the internet.
+
+The NAT gateway, load balancer, Fargate and Aurora bill while idle. Destroy
+`01-postgres-rds` first, then `core`, when you finish.
