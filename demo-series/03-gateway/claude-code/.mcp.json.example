@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "agentcore-gateway": {
+      "type": "http",
+      "url": "https://REPLACE-WITH-GATEWAY-URL/mcp",
+      "headers": {
+        "Authorization": "Bearer REPLACE-WITH-COGNITO-JWT"
+      }
+    }
+  }
+}

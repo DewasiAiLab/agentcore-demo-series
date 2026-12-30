@@ -16,7 +16,7 @@ This is the full plan. GitHub, Notion and the internal backend app are upcoming.
 | Theory | AgentCore explained: Runtime, Memory, Gateway, Identity | Released | [Watch](https://www.youtube.com/watch?v=VzvUL28oTDc) | Talk only |
 | 1 | Build and deploy an agent on AgentCore Runtime | Released | [Watch](https://www.youtube.com/watch?v=QC7lvFFfBgU) | [`sample-agent/`](./sample-agent/) |
 | 2 | Gateway, Streamlit and PostgreSQL | Released | [Watch](https://www.youtube.com/watch?v=VhvqcpvAiJA) | [`core/`](./demo-series/03-gateway/core/), [`01-postgres-rds/`](./demo-series/03-gateway/01-postgres-rds/), [`shared/`](./demo-series/03-gateway/shared/) |
-| 2.1 | Claude Code through the Gateway | Upcoming |  |  |
+| 2.1 | Claude Code through the Gateway | Released | [Watch](https://www.youtube.com/watch?v=5G4HHoU97q4) | [`claude-code/`](./demo-series/03-gateway/claude-code/) |
 | Later | GitHub on behalf of the signed-in user (3LO) | Upcoming |  |  |
 | Later | Notion through a Lambda | Upcoming |  |  |
 | Later | An existing app through its OpenAPI spec | Upcoming |  |  |
