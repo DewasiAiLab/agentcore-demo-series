@@ -1,0 +1,50 @@
+# Terraform
+**/.terraform/
+**/.build/
+*.tfstate
+*.tfstate.*
+**/terraform.tfvars
+
+# Python
+**/.venv/
+.dv/
+**/__pycache__/
+.env
+
+# Node / frontend
+**/node_modules/
+app/frontend/dist/
+
+# Claude Code MCP config (may contain a live bearer token)
+**/.mcp.json
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.token
+*_token
+.aws/
+.mcp.json
+**/.claude/settings.local.json
+
+# Terraform state, variables and plans
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+.build/
+
+# Local databases, dependencies and archives
+*.db
+*.db-shm
+*.db-wal
+node_modules/
+*.zip
+*.log
+!.env*.example
+
+.DS_Store
+**/.terraform.lock.hcl

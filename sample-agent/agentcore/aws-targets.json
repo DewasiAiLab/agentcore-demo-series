@@ -1,0 +1,8 @@
+[
+  {
+    "name": "default",
+    "description": "Default target (eu-west-1)",
+    "account": "<YOUR_AWS_ACCOUNT_ID>",
+    "region": "eu-west-1"
+  }
+]
