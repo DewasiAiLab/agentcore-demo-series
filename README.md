@@ -7,7 +7,8 @@ added episode by episode. From the videos on [Dewasi AI Lab](https://www.youtube
 
 ![Full architecture of the series](demo-series/03-gateway/architecture.png)
 
-This is the full plan. GitHub, Notion and the internal backend app are upcoming.
+This is the full plan. Notion and the internal backend app are upcoming. For how GitHub sign-in works with the consent portal, see the
+[episode 3 diagram](./demo-series/03-gateway/02-github-3lo/README.md).
 
 ## Episodes
 
@@ -17,7 +18,7 @@ This is the full plan. GitHub, Notion and the internal backend app are upcoming.
 | 1 | Build and deploy an agent on AgentCore Runtime | Released | [Watch](https://www.youtube.com/watch?v=QC7lvFFfBgU) | [`sample-agent/`](./sample-agent/) |
 | 2 | Gateway, Streamlit and PostgreSQL | Released | [Watch](https://www.youtube.com/watch?v=VhvqcpvAiJA) | [`core/`](./demo-series/03-gateway/core/), [`01-postgres-rds/`](./demo-series/03-gateway/01-postgres-rds/), [`shared/`](./demo-series/03-gateway/shared/) |
 | 2.1 | Claude Code through the Gateway | Released | [Watch](https://www.youtube.com/watch?v=5G4HHoU97q4) | [`claude-code/`](./demo-series/03-gateway/claude-code/) |
-| Later | GitHub on behalf of the signed-in user (3LO) | Upcoming |  |  |
+| 3 | GitHub on behalf of the signed-in user (3LO) | Code ready, video coming soon |  | [`02-github-3lo/`](./demo-series/03-gateway/02-github-3lo/) |
 | Later | Notion through a Lambda | Upcoming |  |  |
 | Later | An existing app through its OpenAPI spec | Upcoming |  |  |
 

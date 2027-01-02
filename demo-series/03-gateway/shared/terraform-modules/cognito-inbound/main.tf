@@ -21,6 +21,18 @@ variable "scopes" {
   default     = ["read", "write"]
 }
 
+variable "enable_browser_login" {
+  description = "Add an app client for browser sign-in (authorization code), needed for per-user OAuth."
+  type        = bool
+  default     = false
+}
+
+variable "browser_callback_urls" {
+  description = "Allowed callback URLs of the browser app client."
+  type        = list(string)
+  default     = ["http://localhost:8080/callback"]
+}
+
 resource "random_id" "suffix" { byte_length = 4 }
 
 locals {
@@ -68,10 +80,31 @@ resource "aws_cognito_user_pool_client" "m2m" {
   depends_on = [aws_cognito_resource_server.this]
 }
 
+resource "aws_cognito_user_pool_client" "web" {
+  count        = var.enable_browser_login ? 1 : 0
+  name         = "${var.name_prefix}-web-${local.suffix}"
+  user_pool_id = aws_cognito_user_pool.this.id
+
+  generate_secret                      = true
+  allowed_oauth_flows                  = ["code"]
+  allowed_oauth_flows_user_pool_client = true
+  allowed_oauth_scopes                 = ["openid", "email", "profile"]
+  supported_identity_providers         = ["COGNITO"]
+  callback_urls                        = var.browser_callback_urls
+}
+
+output "web_client_id" { value = one(aws_cognito_user_pool_client.web[*].id) }
+output "web_client_secret" {
+  value     = one(aws_cognito_user_pool_client.web[*].client_secret)
+  sensitive = true
+}
+
 output "discovery_url" {
   value = "https://cognito-idp.${data.aws_region.current.region}.amazonaws.com/${aws_cognito_user_pool.this.id}/.well-known/openid-configuration"
 }
-output "allowed_clients" { value = [aws_cognito_user_pool_client.m2m.id] }
+output "allowed_clients" {
+  value = concat([aws_cognito_user_pool_client.m2m.id], aws_cognito_user_pool_client.web[*].id)
+}
 output "client_id" { value = aws_cognito_user_pool_client.m2m.id }
 output "client_secret" {
   value     = aws_cognito_user_pool_client.m2m.client_secret

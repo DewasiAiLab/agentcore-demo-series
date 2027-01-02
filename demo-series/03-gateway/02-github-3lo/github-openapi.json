@@ -1,0 +1,54 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "GitHub (user)",
+    "version": "1.0.0",
+    "description": "A small slice of the GitHub REST API, called on behalf of the signed-in user (3LO)."
+  },
+  "servers": [{ "url": "https://api.github.com" }],
+  "paths": {
+    "/user": {
+      "get": {
+        "operationId": "getAuthenticatedUser",
+        "summary": "Get the profile of the signed-in GitHub user",
+        "responses": { "200": { "description": "The authenticated user" } }
+      }
+    },
+    "/user/repos": {
+      "get": {
+        "operationId": "listMyRepos",
+        "summary": "List repositories for the signed-in user",
+        "parameters": [
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "enum": ["created", "updated", "pushed", "full_name"] }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "maximum": 100 }
+          }
+        ],
+        "responses": { "200": { "description": "A list of the user's repositories" } }
+      }
+    },
+    "/issues": {
+      "get": {
+        "operationId": "listMyIssues",
+        "summary": "List issues assigned to the signed-in user across their repos",
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "enum": ["open", "closed", "all"] }
+          }
+        ],
+        "responses": { "200": { "description": "A list of issues" } }
+      }
+    }
+  }
+}
